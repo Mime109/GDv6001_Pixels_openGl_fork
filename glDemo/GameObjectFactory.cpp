@@ -3,8 +3,12 @@
 #include "ExampleGO.h"
 #include <assert.h>
 #include "SandSimGO.h"
+<<<<<<< HEAD
 #include "PlayerGO.h"
 #include "WandGO.h"
+=======
+
+>>>>>>> parent of acb54a8 (Player movement and sprite)
 using std::string;
 
 GameObject* GameObjectFactory::makeNewGO(string _type)
@@ -22,6 +26,7 @@ GameObject* GameObjectFactory::makeNewGO(string _type)
 	{
 		return new SandSimGO();
 	}
+<<<<<<< HEAD
 	else if (_type == "PLAYER")
 	{
 		return new PlayerGO();
@@ -30,6 +35,8 @@ GameObject* GameObjectFactory::makeNewGO(string _type)
 	{
 		return new WandGO();
 	}
+=======
+>>>>>>> parent of acb54a8 (Player movement and sprite)
 	else
 	{
 		printf("UNKNOWN GAME OBJECT TYPE: %s \n", _type.c_str());
