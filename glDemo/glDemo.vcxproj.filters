@@ -120,15 +120,12 @@
     <ClInclude Include="SandSimGo.h">
       <Filter>Scene Header Files</Filter>
     </ClInclude>
-<<<<<<< HEAD
     <ClInclude Include="PlayerGo.h">
       <Filter>Scene Header Files</Filter>
     </ClInclude>
     <ClInclude Include="WandGO.h">
       <Filter>Scene Header Files</Filter>
     </ClInclude>
-=======
->>>>>>> parent of acb54a8 (Player movement and sprite)
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -203,15 +200,12 @@
     <ClCompile Include="SandSimGO.cpp">
       <Filter>Scene Source Files</Filter>
     </ClCompile>
-<<<<<<< HEAD
     <ClCompile Include="PlayerGo.cpp">
       <Filter>Scene Source Files</Filter>
     </ClCompile>
     <ClCompile Include="WandGO.cpp">
       <Filter>Scene Source Files</Filter>
     </ClCompile>
-=======
->>>>>>> parent of acb54a8 (Player movement and sprite)
   </ItemGroup>
   <ItemGroup>
     <Text Include="manifest.txt">

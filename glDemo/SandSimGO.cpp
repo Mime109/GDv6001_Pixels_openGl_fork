@@ -66,10 +66,6 @@ GLuint SandSimGO::CompileComputeShader(const std::string& filepath)
 
 void SandSimGO::Init(Scene* _scene)
 {
-<<<<<<< HEAD
-=======
-    // Load shader and QUAD2D model (skip manifest texture since we generate our own)
->>>>>>> parent of acb54a8 (Player movement and sprite)
     m_ShaderProg = _scene->GetShader(m_ShaderName)->GetProg();
     m_model = _scene->GetModel(m_ModelName);
     m_wand = dynamic_cast<WandGO*>(_scene->GetGameObject("WAND"));
@@ -78,7 +74,6 @@ void SandSimGO::Init(Scene* _scene)
     m_cpuGridCopy.resize(totalCells, 0);
     GenerateInitialStoneFloor();
 
-<<<<<<< HEAD
 
     glGenBuffers(1, &m_gridSSBO);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, m_gridSSBO);
@@ -86,9 +81,6 @@ void SandSimGO::Init(Scene* _scene)
     glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, m_gridSSBO);
 
  
-=======
-    // Create crisp pixel-art OpenGL texture (GL_NEAREST)
->>>>>>> parent of acb54a8 (Player movement and sprite)
     glGenTextures(1, &m_simTextureID);
     glBindTexture(GL_TEXTURE_2D, m_simTextureID);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -133,10 +125,6 @@ void SandSimGO::Init(Scene* _scene)
 
 void SandSimGO::GenerateInitialStoneFloor()
 {
-<<<<<<< HEAD
-=======
-    // Fill bottom 16 rows with mineral-speckled STONE, leaving the rest as dark AIR (EMPTY)
->>>>>>> parent of acb54a8 (Player movement and sprite)
     int floorHeight = 16;
     for (int y = 0; y < m_height; y++)
     {
@@ -166,32 +154,9 @@ void SandSimGO::Tick(float _dt)
     m_tickTimer += dt;
     if (m_tickTimer >= m_tickInterval)
     {
-<<<<<<< HEAD
         m_tickTimer -= m_tickInterval;
         StepSimulationGPU();
         SyncGridFromGPU();
-=======
-        uint32_t cell = m_grid[i];
-        uint8_t mat = static_cast<uint8_t>(cell & 0xFFu);
-        uint8_t life = static_cast<uint8_t>((cell >> 8) & 0xFFu);
-
-        uint8_t r = 14, g = 16, b = 20, a = 255; // Dark background AIR
-
-        if (mat == STONE)
-        {
-            int delta = static_cast<int>((life / 255.0f) * 36.0f - 18.0f);
-            r = static_cast<uint8_t>(std::min(255, std::max(0, 90 + delta)));
-            g = static_cast<uint8_t>(std::min(255, std::max(0, 95 + delta)));
-            b = static_cast<uint8_t>(std::min(255, std::max(0, 105 + delta)));
-        }
-
-
-        int p = i * 4;
-        m_rgbaBuffer[p + 0] = r;
-        m_rgbaBuffer[p + 1] = g;
-        m_rgbaBuffer[p + 2] = b;
-        m_rgbaBuffer[p + 3] = a;
->>>>>>> parent of acb54a8 (Player movement and sprite)
     }
 
     RunLightingAndRenderGPU();
@@ -411,11 +376,9 @@ void SandSimGO::DisplaceSandFromBox(glm::vec2 worldCenter, glm::vec2 worldSize)
     glDispatchCompute((m_width + 7) / 8, (m_height + 7) / 8, 1);
     glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
 }
-
 void SandSimGO::PreRender()
 {
     ExampleGO::PreRender();
-<<<<<<< HEAD
     GLint loc;
     if (Helper::SetUniformLocation(m_ShaderProg, "uFlipX", &loc))
         glUniform1i(loc, 0);
@@ -444,6 +407,3 @@ bool SandSimGO::IsBoxBlocked(glm::vec2 worldCenter, glm::vec2 worldSize, bool st
     }
     return false;
 }
-=======
-}
->>>>>>> parent of acb54a8 (Player movement and sprite)

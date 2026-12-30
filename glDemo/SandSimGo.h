@@ -15,10 +15,6 @@ public:
     void Tick(float _dt) override;
     void PreRender() override;
 
-<<<<<<< HEAD
-=======
-    // Element IDs (matching your Unity simulation)
->>>>>>> parent of acb54a8 (Player movement and sprite)
     static constexpr uint8_t EMPTY = 0;
     static constexpr uint8_t STONE = 1;
     static constexpr uint8_t SAND = 2;
